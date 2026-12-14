@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuddle Catch – A fun catching game with adorable toys</title>
+<meta name="description" content="Cuddle Catch is a cheerful, fast tapping game. Soft toys peek out of windows for a moment – catch the one shown in the middle before the shutter closes.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#400078;--deep:#240044;--gold:#FFD52A;--pink:#F52EAE;--lav:#F0E5FF;--ink:#2a1144;--blue:#2F6FE0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:17px/1.6 "Baloo 2",system-ui,sans-serif;color:var(--ink);background:var(--lav);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+h2{font-size:clamp(30px,5vw,42px);line-height:1.1;margin:0 0 14px;color:var(--purple)}
+h2::after{content:"";display:block;width:64px;height:6px;border-radius:6px;background:var(--gold);margin-top:10px}
+.center h2::after{margin-inline:auto}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* logo */
+.logo{font-weight:800;line-height:.9;text-decoration:none;display:inline-block;letter-spacing:.5px}
+.logo span{display:block;color:#fff;-webkit-text-stroke:2px var(--purple);paint-order:stroke fill;text-shadow:0 3px 0 var(--deep)}
+.logo span+span{color:var(--gold)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--purple);box-shadow:0 2px 0 var(--deep)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.bar .logo{font-size:24px}
+nav{display:flex;gap:6px;align-items:center}
+nav a{color:#fff;text-decoration:none;font-weight:600;padding:6px 14px;border-radius:99px}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.14)}
+.soon{display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;color:#fff;background:none;font:600 15px "Baloo 2",sans-serif;padding:6px 16px;border-radius:99px;cursor:pointer;min-height:40px}
+.soon svg{width:22px;height:22px}
+@media (max-width:760px){nav a{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Cuddle Catch home"><span>Cuddle</span><span>Catch</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#gameplay">Gameplay</a>
+      <a href="#characters">Characters</a>
+      <button class="soon js-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 6h10a5 5 0 0 1 5 5v2a5 5 0 0 1-8.6 3.5L12 15l-1.4 1.5A5 5 0 0 1 2 13v-2a5 5 0 0 1 5-5zm0 3v2H5v2h2v2h2v-2h2v-2H9V9zm9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Coming Soon</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,#6fc3ff 0%,#a9e0ff 45%,#8fd16a 78%,#5fb246 100%);overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1fr minmax(0,1.15fr) 1fr;align-items:end;max-width:1240px;margin:0 auto}
+.hero img{width:100%;height:auto}
+.hero-mid{text-align:center;padding:40px 10px 44px;align-self:center}
+.hero .logo{font-size:clamp(64px,9vw,118px)}
+.hero .logo span{-webkit-text-stroke:5px var(--purple);text-shadow:0 7px 0 var(--deep)}
+.ribbon{display:inline-block;margin:18px 0 26px;background:var(--pink);color:#fff;font-weight:700;font-size:clamp(17px,2.2vw,24px);line-height:1.2;padding:10px 26px;border-radius:14px;box-shadow:0 5px 0 #a3127a;transform:rotate(-2deg)}
+.play{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--purple);border:0;font:800 clamp(24px,3vw,32px) "Baloo 2",sans-serif;padding:10px 38px;border-radius:99px;box-shadow:0 6px 0 #c99a00,0 10px 24px rgba(64,0,120,.3);cursor:pointer;min-height:56px}
+.play:hover{transform:translateY(-2px)}
+.play:active{transform:translateY(3px);box-shadow:0 3px 0 #c99a00}
+.play svg{width:28px;height:28px}
+@media (max-width:760px){
+  .hero-in{grid-template-columns:1fr 1fr}
+  .hero-mid{grid-column:1/-1;grid-row:1;padding:30px 10px 18px}
+  .hero img{aspect-ratio:1;object-fit:cover;object-position:top}
+}
+</style>
+<section class="hero" id="top">
+  <div class="hero-in">
+    <img src="hero-left.webp" alt="A smiling teddy bear and a happy bunny" width="350" height="344">
+    <div class="hero-mid">
+      <div class="logo"><span>Cuddle</span><span>Catch</span></div>
+      <div class="ribbon">A Fun Matching Game<br>with Adorable Toys!</div>
+      <div><button class="play js-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play Now</button></div>
+    </div>
+    <img src="hero-right.webp" alt="A waving panda and a penguin wearing flying goggles" width="332" height="344">
+  </div>
+</section>
+
+<style>
+.feats{background:var(--purple);color:#fff}
+.feats ul{list-style:none;margin:0 auto;padding:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1000px}
+.feats li{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;line-height:1.15;font-size:18px}
+.feats svg{width:44px;height:44px;flex:none}
+@media (max-width:760px){.feats li{flex-direction:column;text-align:center;font-size:14px;gap:6px}.feats svg{width:34px;height:34px}}
+</style>
+<section class="feats" aria-label="Highlights">
+  <ul>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="26" rx="13" fill="#b98cff"/><path d="M14 20v10M9 25h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#fff"/><circle cx="37" cy="28" r="3" fill="#fff"/></svg>Simple<br>&amp; Fun</li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="16" r="6" fill="#ffb347"/><circle cx="33" cy="16" r="6" fill="#ffb347"/><circle cx="24" cy="22" r="7" fill="#ffd27a"/><path d="M4 40c0-8 5-13 11-13s11 5 11 13zM22 40c0-8 5-13 11-13s11 5 11 13z" fill="#ffb347"/><path d="M12 42c0-9 5-14 12-14s12 5 12 14z" fill="#ffd27a"/></svg>For<br>All Ages</li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h12a5 5 0 1 1 8 0h12v12a5 5 0 1 1 0 8v12H28a5 5 0 1 0-8 0H8z" fill="#3ee08f"/></svg>Matching<br>Challenge</li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42S5 30 5 17a10 10 0 0 1 19-4 10 10 0 0 1 19 4c0 13-19 25-19 25z" fill="#ff5fb8"/></svg>Cute<br>Toy World</li>
+  </ul>
+</section>
+
+<style>
+.about{padding:64px 0 40px}
+.about p{max-width:720px;font-size:19px;margin:0 0 12px}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <h2>About the Game</h2>
+    <p>Cuddle Catch is a quick, cheerful catching game. Soft toys peek out of the windows for just a moment – spot the toy shown in the golden window and tap it before the shutter closes.</p>
+    <p>It is easy to learn, hard to put down, and made for every age. No timer and no game over – just keep catching!</p>
+  </div>
+</section>
+
+<style>
+.game{padding:30px 0 64px}
+.game-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.board{position:relative;aspect-ratio:1;width:100%;max-width:480px;margin:0 auto;padding:4%;border-radius:24px;background:linear-gradient(145deg,#c8823d,#9c5a22);box-shadow:inset 0 0 0 4px #e0a462,0 10px 0 #6e3d12,0 18px 30px rgba(64,0,120,.25);display:grid;grid-template-columns:repeat(5,1fr);gap:3.2%}
+.w{position:relative;border-radius:40% 40% 10% 10%/22% 22% 8% 8%;background:#f6e3c4;padding:9%;box-shadow:0 3px 0 #c9a77a}
+.w .in{position:relative;height:100%;border-radius:36% 36% 6% 6%/20% 20% 5% 5%;background:#fff6e5 center/cover no-repeat;perspective:300px;overflow:hidden}
+.w .door{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#2f6fe0 0 30%,#2a63cc 30% 33%),#2f6fe0;transform-origin:left center;transition:transform .22s ease}
+.w .door::after{content:"";position:absolute;right:16%;top:50%;width:16%;aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 1px 0 #b88a00}
+.w.open .door{transform:rotateY(-105deg)}
+.w.ref{background:var(--gold);box-shadow:0 0 0 3px #fff,0 0 18px var(--gold)}
+.w.ref .in{background-color:#fff}
+.tag{position:absolute;left:50%;bottom:-14%;transform:translateX(-50%);background:var(--pink);color:#fff;font-weight:700;font-size:clamp(10px,1.4vw,13px);line-height:1;padding:4px 8px;border-radius:99px;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-size:19px;line-height:1.35}
+.steps b{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;font-size:19px}
+.steps li:nth-child(1) b{background:var(--pink)}.steps li:nth-child(2) b{background:#ff8a1f}.steps li:nth-child(3) b{background:var(--blue)}.steps li:nth-child(4) b{background:#29b765}
+.note{margin:22px 0 0;color:#5b3d80;font-size:16px}
+@media (max-width:800px){.game-in{grid-template-columns:1fr;gap:34px}}
+</style>
+<section class="game" id="gameplay">
+  <div class="wrap game-in">
+    <div class="board" id="board" aria-label="Game board: 24 window shutters around a golden reference window showing the panda"></div>
+    <div>
+      <h2>How to Play</h2>
+      <ol class="steps">
+        <li><b>1</b><span>See which toy is waiting in the golden window in the middle.</span></li>
+        <li><b>2</b><span>Watch the 24 windows – toys peek out for just a moment.</span></li>
+        <li><b>3</b><span>Tap the matching toy while its window is open.</span></li>
+        <li><b>4</b><span>Catch them in a row to grow your combo and score big!</span></li>
+      </ol>
+      <p class="note">Watch closely – the windows swap places as the game speeds up.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.crew{padding:64px 0 72px;background:linear-gradient(180deg,#e2f4ff,#c8ecb0)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
+.card{border-radius:22px;padding:12px 12px 16px;text-align:center;box-shadow:0 6px 0 rgba(36,0,68,.18)}
+.card img{width:100%;aspect-ratio:154/114;object-fit:cover;border-radius:14px;background:#fff}
+.card h3{margin:10px 0 0;font-size:24px;line-height:1.1;color:var(--purple)}
+.card p{margin:4px 0 0;font-size:15px;line-height:1.3;color:#4a2d6b}
+.c1{background:#ffd76a}.c2{background:#9fd3ff}.c3{background:#ffc2e6}.c4{background:#96ead5}
+@media (max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card h3{font-size:20px}}
+</style>
+<section class="crew center" id="characters">
+  <div class="wrap">
+    <h2>Meet the Cuddly Crew</h2>
+    <div class="cards">
+      <div class="card c1"><img src="teddy.webp" alt="Teddy the bear" width="154" height="114" loading="lazy"><h3>Teddy</h3><p>Loves big bear hugs</p></div>
+      <div class="card c2"><img src="panda.webp" alt="Panda with a red scarf" width="154" height="114" loading="lazy"><h3>Panda</h3><p>Always waving hello</p></div>
+      <div class="card c3"><img src="bunny.webp" alt="Bunny with a pink bow" width="154" height="114" loading="lazy"><h3>Bunny</h3><p>Shy but super quick</p></div>
+      <div class="card c4"><img src="penguin.webp" alt="Penguin in flying goggles" width="154" height="114" loading="lazy"><h3>Penguin</h3><p>Ready for take-off</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#e8dcff;padding:40px 0 28px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+footer .logo{font-size:30px}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.flinks a{text-decoration:none;font-weight:600}
+.flinks a:hover{color:var(--gold)}
+.copy{margin:24px 0 0;text-align:center;font-size:14px;color:#b9a3dd}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top" aria-label="Back to top"><span>Cuddle</span><span>Catch</span></a>
+      <div class="flinks">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#gameplay">Gameplay</a>
+        <a href="#characters">Characters</a>
+        <a href="mailto:cuddlecatch@gmail.com">Contact: cuddlecatch@gmail.com</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Cuddle Catch. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#fff;color:var(--purple);font-weight:700;font-size:18px;line-height:1.3;text-align:center;padding:14px 22px;border-radius:18px;box-shadow:0 8px 0 var(--gold),0 12px 30px rgba(36,0,68,.35);transition:transform .3s ease;z-index:50;max-width:calc(100% - 32px)}
+.toast:not(.show){visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite">Our cuddly friends are getting ready to play! 🧸</div>
+
+<script>
+{
+  // Play / Coming Soon buttons
+  const toast=document.getElementById('toast');let tt;
+  document.querySelectorAll('.js-play').forEach(b=>b.addEventListener('click',()=>{
+    toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2800);
+  }));
+
+  // Demo board: 24 single-shutter windows around a golden reference window
+  const toys=['teddy','panda','bunny','penguin'];
+  const board=document.getElementById('board');
+  const wins=[];
+  for(let i=0;i<25;i++){
+    const w=document.createElement('div');w.className='w';
+    const inner=document.createElement('div');inner.className='in';
+    if(i===12){
+      w.classList.add('ref');inner.style.backgroundImage='url(panda.webp)';
+      const t=document.createElement('span');t.className='tag';t.textContent='Find me!';w.append(inner,t);
+    }else{
+      const d=document.createElement('div');d.className='door';inner.append(d);w.append(inner);wins.push({w,inner});
+    }
+    board.append(w);
+  }
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function peek(){
+    const free=wins.filter(x=>!x.w.classList.contains('open'));
+    const x=free[Math.random()*free.length|0];
+    const toy=Math.random()<.4?'panda':toys[Math.random()*toys.length|0];
+    x.inner.style.backgroundImage='url('+toy+'.webp)';
+    x.w.classList.add('open');
+    setTimeout(()=>x.w.classList.remove('open'),1300);
+  }
+  if(still){wins[3].inner.style.backgroundImage='url(panda.webp)';wins[3].w.classList.add('open')}
+  else{peek();setInterval(peek,700)}
+}
+</script>
+</body>
+</html>
