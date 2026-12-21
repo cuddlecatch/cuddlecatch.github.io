@@ -1,8 +1,16 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.cuddlecatch.app",
-        "sha256_cert_fingerprints": ["CC:9C:BB:48:6D:88:03:DC:49:B7:C5:88:1B:41:6C:AB:14:1E:1E:15:E8:D4:3A:F8:02:A0:62:CB:92:7B:53:1F"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cuddlecatch.app",
+      "sha256_cert_fingerprints": [
+        "57:ED:47:41:5F:0F:47:0B:43:C4:EE:9F:49:27:4C:23:C6:12:CA:5B:B6:61:A8:C6:10:83:D4:B4:83:CD:0E:0C",
+        "1B:DB:A8:0F:EB:A2:90:A0:A3:7D:06:E3:D1:98:0F:18:75:DA:A8:4B:B4:2A:9E:FA:8D:97:71:12:07:88:A9:E6",
+        "CC:9C:BB:48:6D:88:03:DC:49:B7:C5:88:1B:41:6C:AB:14:1E:1E:15:E8:D4:3A:F8:02:A0:62:CB:92:7B:53:1F"
+      ]
+    }
+  }
+]
